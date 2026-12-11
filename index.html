@@ -117,7 +117,7 @@ let avatarMixer=null,avatarLoaded=false,avatarWalkAction=null,avatarIdleAction=n
 toast('Carregando personagem 3D…');
 const avatarLoader=new GLTFLoader();
 avatarLoader.load(
- 'https://www.innerscene.com/api/library/locomotion-collection-maya-3d-person-animated-1499b2fd/download',
+ 'https://cdn.mint.gg/owned-artifacts/66e2c9b3078ec18a6d13e050da17e2ae2d26496ead6a54cd25b0e6bf119a56bc',
  gltf=>{
    const avatar=gltf.scene;
    avatar.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
