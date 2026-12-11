@@ -84,21 +84,29 @@ const skirtPts=[
 const skirtMat=M(0xc8b9a9);
 const skirt=new THREE.Mesh(new THREE.LatheGeometry(skirtPts,32),skirtMat);skirt.position.y=1.08;skirt.castShadow=true;skirt.receiveShadow=true;player.add(skirt);
 const belt=cyl(player,0,1.085,0,.21,.21,.055,seam);
-const legs=[],arms=[];
+// Limbs are built as jointed pivot groups (hip -> knee, shoulder -> elbow).
+// Rotating the pivots, rather than each cylinder around its own centre, creates a real walk cycle.
+const legJoints=[],armJoints=[];
 for(const x of [-.13,.13]){
- const thigh=cyl(player,x,.68,0,.105,.115,.48,skinLight);legs.push(thigh);
- sphere(player,x,.43,0,.105,.105,.105,skin);
- const calf=cyl(player,x,.235,.012,.075,.09,.37,skinLight);legs.push(calf);
- const boot=cyl(player,x,.105,.065,.105,.12,.18,shoe);sphere(player,x,.075,.16,.11,.06,.18,shoe);
+ const hip=new THREE.Group();hip.position.set(x,.88,0);player.add(hip);
+ const thigh=cyl(hip,0,-.22,0,.105,.115,.46,skinLight);
+ const knee=new THREE.Group();knee.position.set(0,-.45,0);hip.add(knee);
+ sphere(knee,0,0,0,.105,.105,.105,skin);
+ cyl(knee,0,-.19,.012,.075,.09,.38,skinLight);
+ cyl(knee,0,-.40,.065,.105,.12,.18,shoe);
+ sphere(knee,0,-.43,.16,.11,.06,.18,shoe);
+ legJoints.push({hip,knee,side:x<0?-1:1});
 }
 for(const x of [-1,1]){
  const sx=x*.275;
- sphere(player,sx,1.72,0,.13,.14,.13,skinLight);
- const sleeve=cyl(player,sx,1.52,0,.105,.09,.31,topMat);sleeve.rotation.z=-x*.12;
- sphere(player,sx*1.2,1.34,.005,.085,.09,.085,skin);
- const fore=cyl(player,x*.37,1.08,.012,.067,.075,.39,skinLight);fore.rotation.z=-x*.08;
- sphere(player,x*.37,.875,.035,.07,.085,.06,skin);
- arms.push(sleeve,fore);
+ const shoulder=new THREE.Group();shoulder.position.set(sx,1.72,0);player.add(shoulder);
+ sphere(shoulder,0,0,0,.13,.14,.13,skinLight);
+ const sleeve=cyl(shoulder,0,-.16,0,.105,.09,.31,topMat);
+ const elbow=new THREE.Group();elbow.position.set(0,-.32,.005);shoulder.add(elbow);
+ sphere(elbow,0,0,0,.075,.08,.075,skin);
+ cyl(elbow,0,-.19,.012,.067,.075,.39,skinLight);
+ sphere(elbow,0,-.40,.035,.07,.085,.06,skin);
+ armJoints.push({shoulder,elbow,side:x<0?-1:1});
 }
 const necklace=cyl(player,0,1.88,.012,.105,.105,.022,seam);
 
@@ -113,6 +121,6 @@ function boutique(){sheet.innerHTML='<h1>Atelier Étoile</h1><p class="sub">Bem-
 document.querySelector('#wardrobe').onclick=wardrobe;document.querySelector('#interact').onclick=()=>{if(player.position.distanceTo(new THREE.Vector3(-5,0,-3))<5)boutique();else toast('Aproxime-se do Atelier Étoile')};document.querySelector('#menu').onclick=()=>{sheet.innerHTML='<h1>Maria Eduarda</h1><p class="sub">Sua carreira internacional começa aqui.</p><p><b>Destino:</b> Paris, França</p><p><b>Missão:</b> Visite o Atelier Étoile e monte seu primeiro look.</p><p><b>Experiência:</b> '+xp+' · <b>Saldo:</b> €'+money+'</p><div class="foot"><button id="close">CONTINUAR</button><span>Fashion World · v0.2</span></div>';modal.style.display='flex';sheet.querySelector('#close').onclick=close};
 let joy={x:0,y:0,active:false};const stick=document.querySelector('#stick'),nub=document.querySelector('#nub');function moveJoy(e){const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),m=39,k=len>m?m/len:1;joy.x=dx*k/m;joy.y=dy*k/m;nub.style.transform='translate('+dx*k+'px,'+dy*k+'px)'}stick.onpointerdown=e=>{joy.active=true;stick.setPointerCapture(e.pointerId);moveJoy(e)};stick.onpointermove=e=>{if(joy.active)moveJoy(e)};function endJoy(){joy.active=false;joy.x=joy.y=0;nub.style.transform='translate(0,0)'}stick.onpointerup=endJoy;stick.onpointercancel=endJoy;
 const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key==='e')document.querySelector('#interact').click()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-let last=performance.now(),phase=0;function animate(t){requestAnimationFrame(animate);const dt=Math.min((t-last)/1000,.04);last=t;const ix=joy.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iz=joy.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),moving=Math.hypot(ix,iz)>.08;if(moving){const v=new THREE.Vector3(ix,0,iz).normalize();player.position.x+=v.x*dt*3.1;player.position.z+=v.z*dt*3.1;player.rotation.y=Math.atan2(v.x,v.z);phase+=dt*9;legs[0].rotation.x=Math.sin(phase)*.48;legs[1].rotation.x=-Math.sin(phase)*.48;arms[0].rotation.x=-Math.sin(phase)*.28;arms[1].rotation.x=Math.sin(phase)*.28}else{legs.forEach(l=>l.rotation.x=0);arms.forEach(a=>a.rotation.x=0)}player.position.x=THREE.MathUtils.clamp(player.position.x,-20,20);player.position.z=THREE.MathUtils.clamp(player.position.z,-24,22);const target=new THREE.Vector3(player.position.x,1.65,player.position.z),desired=new THREE.Vector3(player.position.x,4.1,player.position.z+7.1);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target);const near=player.position.distanceTo(new THREE.Vector3(-5,0,-3))<5;document.querySelector('#hint').style.opacity=near?'1':'0';document.querySelector('#interact').textContent=near?'ENTRAR NA BOUTIQUE':'BOUTIQUE · APROXIME-SE';renderer.render(scene,camera)}requestAnimationFrame(animate);
+let last=performance.now(),phase=0;function animate(t){requestAnimationFrame(animate);const dt=Math.min((t-last)/1000,.04);last=t;const ix=joy.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iz=joy.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),moving=Math.hypot(ix,iz)>.08;if(moving){const v=new THREE.Vector3(ix,0,iz).normalize();player.position.x+=v.x*dt*3.1;player.position.z+=v.z*dt*3.1;player.rotation.y=Math.atan2(v.x,v.z);phase+=dt*8.2;const stride=Math.sin(phase);for(const j of legJoints){const swing=stride*j.side;j.hip.rotation.x=swing*.34;j.knee.rotation.x=Math.max(0,-swing)*.48;}for(const j of armJoints){j.shoulder.rotation.x=-stride*j.side*.22;j.elbow.rotation.x=-.12+Math.max(0,stride*j.side)*.12;}torso.position.y=1.48+Math.abs(stride)*.018}else{for(const j of legJoints){j.hip.rotation.x=0;j.knee.rotation.x=0}for(const j of armJoints){j.shoulder.rotation.x=0;j.elbow.rotation.x=0}torso.position.y=1.48}player.position.x=THREE.MathUtils.clamp(player.position.x,-20,20);player.position.z=THREE.MathUtils.clamp(player.position.z,-24,22);const target=new THREE.Vector3(player.position.x,1.65,player.position.z),desired=new THREE.Vector3(player.position.x,4.1,player.position.z+7.1);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target);const near=player.position.distanceTo(new THREE.Vector3(-5,0,-3))<5;document.querySelector('#hint').style.opacity=near?'1':'0';document.querySelector('#interact').textContent=near?'ENTRAR NA BOUTIQUE':'BOUTIQUE · APROXIME-SE';renderer.render(scene,camera)}requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></body></html>
