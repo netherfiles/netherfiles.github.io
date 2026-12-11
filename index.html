@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#302522"><title>Maria Eduarda — Fashion World</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#c9c1b6;font-family:Georgia,serif;color:#302522;touch-action:none}#game{position:fixed;inset:0}canvas{display:block}
-.panel{background:#fff9f0ed;border:1px solid #d7b779;border-radius:14px;padding:10px 13px;box-shadow:0 5px 20px #35251e22;backdrop-filter:blur(8px)}#top{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;gap:8px}.brand{font:11px Arial;letter-spacing:2px;color:#98764a}.chapter{font-size:17px;margin-top:3px}.stats{text-align:right;font:12px Arial;line-height:1.6}button{border:1px solid #d7b779;background:#fff9f0ed;color:#392e27;border-radius:24px;padding:12px 15px;font:600 12px Arial;box-shadow:0 4px 14px #39291d22}button.primary{background:#382d29;color:#fff7eb}#controls{position:fixed;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}#stick{width:116px;height:116px;border-radius:50%;background:#fff9f055;border:1px solid #fff9f0aa;position:relative;pointer-events:auto;touch-action:none}#nub{position:absolute;width:46px;height:46px;left:34px;top:34px;border-radius:50%;background:#fff9f0e8;border:1px solid #d7b779}.actions{display:flex;flex-direction:column;gap:8px;align-items:end;pointer-events:auto}#hint,#toast{position:fixed;left:50%;transform:translateX(-50%);background:#302522eF;color:white;padding:9px 14px;border-radius:20px;font:12px Arial;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}#hint{top:78px}#toast{bottom:148px}#menu{position:fixed;right:12px;top:100px}#modal{position:fixed;inset:0;background:#17110fa8;display:none;align-items:center;justify-content:center;padding:16px}.sheet{width:min(440px,100%);max-height:85vh;overflow:auto;background:#fff9f0;border:1px solid #d7b779;border-radius:20px;padding:21px}h1{font-weight:normal;font-size:23px;margin:0 0 6px}.sub{font:13px Arial;color:#806d5c;margin:0 0 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{border-radius:12px;text-align:left;background:white;box-shadow:none}.choice small{display:block;font:11px Arial;color:#806d5c;margin-top:5px}.foot{display:flex;justify-content:space-between;align-items:center;margin-top:15px;font:11px Arial;color:#806d5c}
+.panel{background:#fffaf2ed;border:1px solid #d7b779;border-radius:16px;padding:10px 12px;box-shadow:0 7px 24px #35251e24;backdrop-filter:blur(10px)}#top{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;gap:7px;align-items:flex-start}#top>.panel:first-child{flex:1;min-width:0}.brand{font:clamp(8px,2.4vw,11px) Arial;letter-spacing:1.6px;color:#98764a;line-height:1.4}.chapter{font-size:clamp(15px,4.4vw,19px);margin-top:4px}.stats{text-align:right;font:11px/1.65 Arial;min-width:126px;max-width:142px}#menu{position:fixed;right:12px;top:118px;z-index:3;padding:10px 13px}#controls{z-index:2}button{border:1px solid #d7b779;background:#fff9f0ed;color:#392e27;border-radius:24px;padding:12px 15px;font:600 12px Arial;box-shadow:0 4px 14px #39291d22}button.primary{background:#382d29;color:#fff7eb}#controls{position:fixed;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}#stick{width:116px;height:116px;border-radius:50%;background:#fff9f055;border:1px solid #fff9f0aa;position:relative;pointer-events:auto;touch-action:none}#nub{position:absolute;width:46px;height:46px;left:34px;top:34px;border-radius:50%;background:#fff9f0e8;border:1px solid #d7b779}.actions{display:flex;flex-direction:column;gap:8px;align-items:end;pointer-events:auto}#hint,#toast{position:fixed;left:50%;transform:translateX(-50%);background:#302522eF;color:white;padding:9px 14px;border-radius:20px;font:12px Arial;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}#hint{top:78px}#toast{bottom:148px}#menu{position:fixed;right:12px;top:100px}#modal{position:fixed;inset:0;background:#17110fa8;display:none;align-items:center;justify-content:center;padding:16px}.sheet{width:min(440px,100%);max-height:85vh;overflow:auto;background:#fff9f0;border:1px solid #d7b779;border-radius:20px;padding:21px}h1{font-weight:normal;font-size:23px;margin:0 0 6px}.sub{font:13px Arial;color:#806d5c;margin:0 0 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{border-radius:12px;text-align:left;background:white;box-shadow:none}.choice small{display:block;font:11px Arial;color:#806d5c;margin-top:5px}.foot{display:flex;justify-content:space-between;align-items:center;margin-top:15px;font:11px Arial;color:#806d5c}
 @media(min-width:800px){#stick{width:126px;height:126px}#nub{left:39px;top:39px}}
 </style></head><body><div id="game"></div>
 <div id="top"><div class="panel"><div class="brand">MARIA EDUARDA · FASHION WORLD</div><div class="chapter">Paris · França</div></div><div class="panel stats"><b>MARIA EDUARDA</b><br>XP <span id="xp">0</span> · €<span id="money">120</span><br>Carreira iniciante</div></div>
@@ -27,15 +27,73 @@ const sign=document.createElement('canvas');sign.width=512;sign.height=128;const
 for(let i=-1;i<=1;i++){cyl(shop,i*1.8,.55,1.4,.07,.07,1,gold);box(shop,i*1.8,1.05,1.4,.7,.9,.06,[M(0xc97888),M(0x71899c),M(0xd7c8b1)][i+1])}
 for(const x of [-16,16])for(const z of [-15,-2,11]){cyl(scene,x,1,z,.2,.25,2,M(0x69513e));sphere(scene,x,2.5,z,1.2,1.35,1.2,M(0x71846b))}
 for(const x of [-10,10]){cyl(scene,x,2,1,.06,.08,4,dark);cyl(scene,x,4,1,.28,.18,.35,gold)}
-// Character: distinct meshes allow changing outfit and hair color.
-const player=new THREE.Group();scene.add(player);const skin=M(0xd69a78),hair=M(0x38251f),shoe=M(0x493a36);let topMat=M(0xe7d8c7);
-sphere(player,0,1.42,0,.36,.46,.23,topMat);sphere(player,0,2.08,0,.27,.33,.25,skin);
-const cap=sphere(player,0,2.27,-.04,.3,.26,.29,hair),back=sphere(player,0,1.98,-.14,.28,.37,.16,hair);sphere(player,0,2.33,.15,.27,.12,.12,hair);
-for(let x of [-.1,.1])sphere(player,x,2.12,.235,.024,.032,.016,M(0x30221f));sphere(player,0,2.01,.24,.04,.016,.016,M(0xa75f5a));
-const legs=[],arms=[];for(let x of [-.14,.14]){const l=cyl(player,x,.65,0,.095,.12,.85,skin);legs.push(l);cyl(player,x,.15,.07,.12,.12,.22,shoe)}for(let x of [-.43,.43]){const a=cyl(player,x,1.4,0,.075,.09,.65,skin);a.rotation.z=x<0?-.18:.18;arms.push(a)}player.position.set(0,0,3);
+// Paris street dressing: architectural trim, balconies, awnings, planters and paving.
+const trim=M(0xe8d9c7),iron=M(0x39312e),leaf=M(0x536c55),terracotta=M(0x9b6750),paving=M(0xc6b8a8);
+for(const side of [-1,1])for(let z=-23;z<13;z+=8){
+ const bx=side*14;
+ box(scene,bx,3.95,z+3.58,7.7,.12,.16,trim);
+ for(let y of [2.1,4.2])for(let x of [-2,0,2]){
+  box(scene,bx+x,y,z+3.64,1.22,1.42,.12,iron);
+  box(scene,bx+x,y,z+3.72,1.02,1.2,.05,glass);
+  box(scene,bx+x,y-.72,z+3.76,1.16,.08,.18,trim);
+ }
+ box(scene,bx,5.1,z+3.68,7.8,.12,.18,trim);
+ for(let x of [-2.1,0,2.1]){box(scene,bx+x,3.05,z+3.9,1.35,.08,.48,iron);for(let k=-2;k<=2;k++)cyl(scene,bx+x+k*.27,3.22,z+4.08,.018,.018,.34,iron)}
+}
+for(let z=-18;z<16;z+=4){box(scene,0,.015,z,10,.035,.06,trim);for(let x=-4.5;x<=4.5;x+=1.5)box(scene,x,.016,z+1.7,.055,.035,2.8,trim)}
+for(const x of [-8,8])for(const z of [-10,2,13]){
+ const planter=new THREE.Group();planter.position.set(x,0,z);scene.add(planter);
+ box(planter,0,.25,0,1.05,.5,1.05,terracotta);cyl(planter,0,.55,0,.42,.3,.16,dark);
+ for(let k=0;k<5;k++)sphere(planter,Math.sin(k*1.4)*.27,.95+Math.cos(k)*.08,Math.cos(k*1.4)*.27,.3,.38,.3,leaf);
+}
+for(const z of [-13,-1,11]){
+ const lamp=new THREE.Group();lamp.position.set(-9,0,z);scene.add(lamp);
+ cyl(lamp,0,1.8,0,.055,.075,3.6,iron);cyl(lamp,0,3.65,0,.34,.25,.42,gold);sphere(lamp,0,3.95,0,.2,.27,.2,M(0xffe6b0));
+}
+const awning=M(0x9b6264),awning2=M(0xe9d7c6);
+for(const x of [-2.6,2.6]){box(shop,x,2.75,2.42,1.65,.16,.85,awning);for(let i=-2;i<=2;i++)box(shop,x+i*.28,2.65,2.83,.13,.22,.08,i%2?awning2:awning)}
+// Character: more natural silhouette, layered outfit, articulated limbs and detailed face.
+const player=new THREE.Group();scene.add(player);
+const skin=M(0xc98768),skinLight=M(0xd99b7b),hair=M(0x38251f),shoe=M(0x3b302d),fabric=M(0xe7d8c7),seam=M(0xc5a77f);
+let topMat=fabric;
+const torsoPts=[new THREE.Vector2(.16,-.52),new THREE.Vector2(.22,-.38),new THREE.Vector2(.27,-.12),new THREE.Vector2(.31,.16),new THREE.Vector2(.25,.42),new THREE.Vector2(.19,.52)];
+const torso=new THREE.Mesh(new THREE.LatheGeometry(torsoPts,24),topMat);torso.position.y=1.42;torso.castShadow=true;player.add(torso);
+const neck=cyl(player,0,1.91,0,.105,.11,.2,skin);
+sphere(player,0,2.16,0,.245,.31,.235,skinLight);
+const jaw=sphere(player,0,2.03,.025,.205,.18,.205,skinLight);
+const earL=sphere(player,-.247,2.14,0,.045,.07,.045,skin),earR=sphere(player,.247,2.14,0,.045,.07,.045,skin);
+const cap=sphere(player,0,2.32,-.045,.27,.23,.265,hair),back=sphere(player,0,2.02,-.16,.255,.36,.13,hair);
+sphere(player,-.17,2.23,.06,.12,.23,.15,hair);sphere(player,.17,2.23,.06,.12,.23,.15,hair);
+const fringe=sphere(player,0,2.35,.17,.23,.105,.1,hair);
+const eyeWhite=M(0xfff5e9),iris=M(0x4a3027),lip=M(0x9e5e61),brow=M(0x49332d);
+for(const x of [-.09,.09]){sphere(player,x,2.17,.225,.043,.05,.025,eyeWhite);sphere(player,x,2.17,.247,.022,.03,.014,iris);box(player,x,2.245,.22,.085,.018,.025,brow)}
+sphere(player,0,2.105,.242,.025,.035,.024,skin);sphere(player,0,2.045,.225,.055,.018,.018,lip);
+const waist=sphere(player,0,1.12,0,.235,.19,.19,topMat);
+const skirtPts=[new THREE.Vector2(.19,-.02),new THREE.Vector2(.22,.12),new THREE.Vector2(.34,.48),new THREE.Vector2(.37,.55)];
+const skirtMat=M(0xc8b9a9);const skirt=new THREE.Mesh(new THREE.LatheGeometry(skirtPts,24),skirtMat);skirt.position.y=.83;skirt.castShadow=true;player.add(skirt);
+const belt=cyl(player,0,1.05,0,.245,.245,.055,seam);
+const legs=[],arms=[];
+for(const x of [-.13,.13]){
+ const upper=cyl(player,x,.65,0,.105,.125,.55,skinLight);upper.rotation.z=x<0?-.025:.025;legs.push(upper);
+ sphere(player,x,.37,0,.105,.12,.11,skin);
+ const lower=cyl(player,x,.22,.015,.085,.095,.38,skinLight);legs.push(lower);
+ const boot=cyl(player,x,.105,.075,.105,.12,.18,shoe);sphere(player,x,.075,.17,.11,.065,.19,shoe);
+}
+for(const x of [-1,1]){
+ const sx=x*.29;
+ const sleeve=cyl(player,sx,1.48,0,.105,.12,.32,topMat);sleeve.rotation.z=-x*.16;
+ sphere(player,sx*1.12,1.29,.005,.105,.11,.105,skin);
+ const fore=cyl(player,x*.39,1.05,.015,.072,.09,.42,skinLight);fore.rotation.z=-x*.12;
+ sphere(player,x*.39,.82,.04,.075,.09,.065,skin);
+ arms.push(sleeve,fore);
+}
+const necklace=cyl(player,0,1.78,.012,.13,.13,.025,seam);
+player.position.set(0,0,3);
 const looks=[{name:'Paris Chic',color:0xe7d8c7,price:0},{name:'Romance Rosé',color:0xc97888,price:35},{name:'Noir Élégance',color:0x33313b,price:50},{name:'Bleu de Paris',color:0x71899c,price:45}];let look=0,money=120,xp=0;
+function applyOutfitColor(hex){topMat.color.setHex(hex);skirtMat.color.setHex(hex);waist.material.color.setHex(hex)}
+
 function toast(t){const e=document.querySelector('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.style.opacity=0,2000)}
-function setLook(i){look=i;topMat.color.setHex(looks[i].color);toast('Look equipado: '+looks[i].name)}
+function setLook(i){look=i;applyOutfitColor(looks[i].color);toast('Look equipado: '+looks[i].name)}
 const modal=document.querySelector('#modal'),sheet=document.querySelector('#sheet');function close(){modal.style.display='none'}
 function wardrobe(){sheet.innerHTML='<h1>Meu guarda-roupa</h1><p class="sub">Monte o visual de Maria Eduarda.</p><div class="grid">'+looks.map((o,i)=>'<button class="choice" data-look="'+i+'"><b>'+o.name+'</b><small>'+(o.price?'€'+o.price:'Peça inicial')+'</small></button>').join('')+'</div><p class="sub" style="margin-top:14px">Cabelo</p><div class="grid"><button class="choice" data-hair="0">Castanho</button><button class="choice" data-hair="1">Preto</button><button class="choice" data-hair="2">Loiro</button></div><div class="foot"><button id="close">FECHAR</button><span>Paris · Atelier Étoile</span></div>';modal.style.display='flex';sheet.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>{const i=+b.dataset.look,o=looks[i];if(i!==look&&money<o.price){toast('Moedas insuficientes');return}if(i!==look){money-=o.price;document.querySelector('#money').textContent=money}setLook(i);close()});sheet.querySelectorAll('[data-hair]').forEach(b=>b.onclick=()=>{const h=[0x38251f,0x171515,0xc69a55][+b.dataset.hair];cap.material.color.setHex(h);back.material.color.setHex(h);toast('Penteado atualizado')});sheet.querySelector('#close').onclick=close}
 function boutique(){sheet.innerHTML='<h1>Atelier Étoile</h1><p class="sub">Bem-vinda a Paris! Escolha uma peça para seu primeiro desafio.</p><div class="grid">'+looks.slice(1).map((o,j)=>'<button class="choice" data-buy="'+(j+1)+'"><b>'+o.name+'</b><small>€'+o.price+'</small></button>').join('')+'</div><p class="sub" style="margin-top:14px">Explore Paris, experimente estilos e prepare-se para seu primeiro concurso.</p><div class="foot"><button id="close">VOLTAR À RUA</button><span>Saldo: €'+money+'</span></div>';modal.style.display='flex';sheet.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const i=+b.dataset.buy,o=looks[i];if(money<o.price){toast('Moedas insuficientes');return}money-=o.price;document.querySelector('#money').textContent=money;setLook(i);close()});sheet.querySelector('#close').onclick=close}
