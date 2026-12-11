@@ -117,7 +117,7 @@ let avatarMixer=null,avatarLoaded=false,avatarWalkAction=null,avatarIdleAction=n
 toast('Carregando personagem 3D…');
 const avatarLoader=new GLTFLoader();
 avatarLoader.load(
- 'https://raw.githubusercontent.com/memoriesrohit/avatar-studio/main/models/sophia_formal.glb',
+ 'https://cdn.jsdelivr.net/gh/memoriesrohit/avatar-studio@main/models/sophia_formal.glb',
  gltf=>{
    const avatar=gltf.scene;
    avatar.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
@@ -140,7 +140,7 @@ avatarLoader.load(
    toast('Personagem 3D carregado!');
  },
  undefined,
- err=>{console.error('Falha ao carregar personagem 3D:',err);toast('Não foi possível carregar o novo avatar — personagem reserva ativo')}
+ err=>{console.error('Falha ao carregar personagem 3D:',err);toast('Falha no avatar: '+(err?.message||'arquivo indisponível'))}
 );
 
 const looks=[{name:'Paris Chic',color:0xe7d8c7,price:0},{name:'Romance Rosé',color:0xc97888,price:35},{name:'Noir Élégance',color:0x33313b,price:50},{name:'Bleu de Paris',color:0x71899c,price:45}];let look=0,money=120,xp=0;
