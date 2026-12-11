@@ -56,39 +56,52 @@ for(const x of [-2.6,2.6]){box(shop,x,2.75,2.42,1.65,.16,.85,awning);for(let i=-
 const player=new THREE.Group();scene.add(player);
 const skin=M(0xc98768),skinLight=M(0xd99b7b),hair=M(0x38251f),shoe=M(0x3b302d),fabric=M(0xe7d8c7),seam=M(0xc5a77f);
 let topMat=fabric;
-const torsoPts=[new THREE.Vector2(.16,-.52),new THREE.Vector2(.22,-.38),new THREE.Vector2(.27,-.12),new THREE.Vector2(.31,.16),new THREE.Vector2(.25,.42),new THREE.Vector2(.19,.52)];
-const torso=new THREE.Mesh(new THREE.LatheGeometry(torsoPts,24),topMat);torso.position.y=1.42;torso.castShadow=true;player.add(torso);
-const neck=cyl(player,0,1.91,0,.105,.11,.2,skin);
-sphere(player,0,2.16,0,.245,.31,.235,skinLight);
-const jaw=sphere(player,0,2.03,.025,.205,.18,.205,skinLight);
-const earL=sphere(player,-.247,2.14,0,.045,.07,.045,skin),earR=sphere(player,.247,2.14,0,.045,.07,.045,skin);
-const cap=sphere(player,0,2.32,-.045,.27,.23,.265,hair),back=sphere(player,0,2.02,-.16,.255,.36,.13,hair);
-sphere(player,-.17,2.23,.06,.12,.23,.15,hair);sphere(player,.17,2.23,.06,.12,.23,.15,hair);
-const fringe=sphere(player,0,2.35,.17,.23,.105,.1,hair);
+// Torso with a defined waist, bust and hips — no single egg-shaped body.
+const torsoPts=[
+ new THREE.Vector2(.205,-.48),new THREE.Vector2(.225,-.40),
+ new THREE.Vector2(.185,-.25),new THREE.Vector2(.17,-.10),
+ new THREE.Vector2(.205,.02),new THREE.Vector2(.275,.18),
+ new THREE.Vector2(.285,.29),new THREE.Vector2(.235,.39),
+ new THREE.Vector2(.125,.48)
+];
+const torso=new THREE.Mesh(new THREE.LatheGeometry(torsoPts,32),topMat);torso.position.y=1.48;torso.castShadow=true;torso.receiveShadow=true;player.add(torso);
+const neck=cyl(player,0,1.99,0,.085,.09,.18,skin);
+sphere(player,0,2.22,0,.235,.29,.22,skinLight);
+sphere(player,0,2.08,.035,.19,.14,.19,skinLight);
+const earL=sphere(player,-.235,2.2,0,.04,.065,.04,skin),earR=sphere(player,.235,2.2,0,.04,.065,.04,skin);
+const cap=sphere(player,0,2.39,-.045,.265,.205,.25,hair),back=sphere(player,0,2.12,-.155,.245,.34,.13,hair);
+sphere(player,-.16,2.28,.055,.105,.22,.13,hair);sphere(player,.16,2.28,.055,.105,.22,.13,hair);
+const fringe=sphere(player,0,2.405,.155,.22,.09,.085,hair);
 const eyeWhite=M(0xfff5e9),iris=M(0x4a3027),lip=M(0x9e5e61),brow=M(0x49332d);
-for(const x of [-.09,.09]){sphere(player,x,2.17,.225,.043,.05,.025,eyeWhite);sphere(player,x,2.17,.247,.022,.03,.014,iris);box(player,x,2.245,.22,.085,.018,.025,brow)}
-sphere(player,0,2.105,.242,.025,.035,.024,skin);sphere(player,0,2.045,.225,.055,.018,.018,lip);
-const waist=sphere(player,0,1.12,0,.235,.19,.19,topMat);
-const skirtPts=[new THREE.Vector2(.19,-.02),new THREE.Vector2(.22,.12),new THREE.Vector2(.34,.48),new THREE.Vector2(.37,.55)];
-const skirtMat=M(0xc8b9a9);const skirt=new THREE.Mesh(new THREE.LatheGeometry(skirtPts,24),skirtMat);skirt.position.y=.83;skirt.castShadow=true;player.add(skirt);
-const belt=cyl(player,0,1.05,0,.245,.245,.055,seam);
+for(const x of [-.085,.085]){sphere(player,x,2.22,.21,.04,.046,.024,eyeWhite);sphere(player,x,2.22,.232,.02,.028,.013,iris);box(player,x,2.29,.205,.08,.016,.02,brow)}
+sphere(player,0,2.16,.224,.022,.03,.02,skin);sphere(player,0,2.105,.205,.05,.016,.016,lip);
+// High-waisted A-line skirt: narrow waistband, wider hem, correct orientation.
+const skirtPts=[
+ new THREE.Vector2(.37,-.52),new THREE.Vector2(.355,-.43),
+ new THREE.Vector2(.30,-.23),new THREE.Vector2(.235,-.06),
+ new THREE.Vector2(.205,.015)
+];
+const skirtMat=M(0xc8b9a9);
+const skirt=new THREE.Mesh(new THREE.LatheGeometry(skirtPts,32),skirtMat);skirt.position.y=1.08;skirt.castShadow=true;skirt.receiveShadow=true;player.add(skirt);
+const belt=cyl(player,0,1.085,0,.21,.21,.055,seam);
 const legs=[],arms=[];
 for(const x of [-.13,.13]){
- const upper=cyl(player,x,.65,0,.105,.125,.55,skinLight);upper.rotation.z=x<0?-.025:.025;legs.push(upper);
- sphere(player,x,.37,0,.105,.12,.11,skin);
- const lower=cyl(player,x,.22,.015,.085,.095,.38,skinLight);legs.push(lower);
- const boot=cyl(player,x,.105,.075,.105,.12,.18,shoe);sphere(player,x,.075,.17,.11,.065,.19,shoe);
+ const thigh=cyl(player,x,.68,0,.105,.115,.48,skinLight);legs.push(thigh);
+ sphere(player,x,.43,0,.105,.105,.105,skin);
+ const calf=cyl(player,x,.235,.012,.075,.09,.37,skinLight);legs.push(calf);
+ const boot=cyl(player,x,.105,.065,.105,.12,.18,shoe);sphere(player,x,.075,.16,.11,.06,.18,shoe);
 }
 for(const x of [-1,1]){
- const sx=x*.29;
- const sleeve=cyl(player,sx,1.48,0,.105,.12,.32,topMat);sleeve.rotation.z=-x*.16;
- sphere(player,sx*1.12,1.29,.005,.105,.11,.105,skin);
- const fore=cyl(player,x*.39,1.05,.015,.072,.09,.42,skinLight);fore.rotation.z=-x*.12;
- sphere(player,x*.39,.82,.04,.075,.09,.065,skin);
+ const sx=x*.275;
+ sphere(player,sx,1.72,0,.13,.14,.13,skinLight);
+ const sleeve=cyl(player,sx,1.52,0,.105,.09,.31,topMat);sleeve.rotation.z=-x*.12;
+ sphere(player,sx*1.2,1.34,.005,.085,.09,.085,skin);
+ const fore=cyl(player,x*.37,1.08,.012,.067,.075,.39,skinLight);fore.rotation.z=-x*.08;
+ sphere(player,x*.37,.875,.035,.07,.085,.06,skin);
  arms.push(sleeve,fore);
 }
-const necklace=cyl(player,0,1.78,.012,.13,.13,.025,seam);
-player.position.set(0,0,3);
+const necklace=cyl(player,0,1.88,.012,.105,.105,.022,seam);
+
 const looks=[{name:'Paris Chic',color:0xe7d8c7,price:0},{name:'Romance Rosé',color:0xc97888,price:35},{name:'Noir Élégance',color:0x33313b,price:50},{name:'Bleu de Paris',color:0x71899c,price:45}];let look=0,money=120,xp=0;
 function applyOutfitColor(hex){topMat.color.setHex(hex);skirtMat.color.setHex(hex);waist.material.color.setHex(hex)}
 
