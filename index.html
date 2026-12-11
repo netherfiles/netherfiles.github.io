@@ -117,7 +117,7 @@ let avatarMixer=null,avatarLoaded=false,avatarWalkAction=null,avatarIdleAction=n
 toast('Carregando personagem 3D…');
 const avatarLoader=new GLTFLoader();
 avatarLoader.load(
- 'https://cdn.mint.gg/owned-artifacts/66e2c9b3078ec18a6d13e050da17e2ae2d26496ead6a54cd25b0e6bf119a56bc',
+ 'https://www.innerscene.com/api/library/locomotion-collection-maya-3d-person-animated-1499b2fd/download',
  gltf=>{
    const avatar=gltf.scene;
    avatar.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
@@ -130,8 +130,8 @@ avatarLoader.load(
    player.add(avatar);
    proceduralParts.forEach(o=>o.visible=false);
    avatarMixer=new THREE.AnimationMixer(avatar);
-   const walk=gltf.animations.find(a=>/walk/i.test(a.name));
-   const idle=gltf.animations.find(a=>/idle/i.test(a.name)) || gltf.animations.find(a=>/stand|breath/i.test(a.name));
+   const walk=gltf.animations.find(a=>/walk/i.test(a.name)) || gltf.animations.find(a=>/jog/i.test(a.name));
+   const idle=gltf.animations.find(a=>/idle/i.test(a.name)) || gltf.animations.find(a=>/stand/i.test(a.name));
    avatarWalkAction=walk?avatarMixer.clipAction(walk):null;
    avatarIdleAction=idle?avatarMixer.clipAction(idle):null;
    avatarActiveAction=avatarIdleAction||avatarWalkAction||(gltf.animations[0]?avatarMixer.clipAction(gltf.animations[0]):null);
