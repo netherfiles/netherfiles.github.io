@@ -111,7 +111,7 @@ for(const x of [-1,1]){
 const necklace=cyl(player,0,1.88,.012,.105,.105,.022,seam);
 
 const looks=[{name:'Paris Chic',color:0xe7d8c7,price:0},{name:'Romance Rosé',color:0xc97888,price:35},{name:'Noir Élégance',color:0x33313b,price:50},{name:'Bleu de Paris',color:0x71899c,price:45}];let look=0,money=120,xp=0;
-function applyOutfitColor(hex){topMat.color.setHex(hex);skirtMat.color.setHex(hex);waist.material.color.setHex(hex)}
+function applyOutfitColor(hex){topMat.color.setHex(hex);skirtMat.color.setHex(hex)}
 
 function toast(t){const e=document.querySelector('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.style.opacity=0,2000)}
 function setLook(i){look=i;applyOutfitColor(looks[i].color);toast('Look equipado: '+looks[i].name)}
