@@ -117,7 +117,7 @@ let avatarMixer=null,avatarLoaded=false,avatarWalkAction=null,avatarIdleAction=n
 toast('Carregando personagem 3D…');
 const avatarLoader=new GLTFLoader();
 avatarLoader.load(
- 'https://cdn.jsdelivr.net/gh/memoriesrohit/avatar-studio@main/models/sophia_formal.glb',
+ 'https://cdn.mint.gg/owned-artifacts/66e2c9b3078ec18a6d13e050da17e2ae2d26496ead6a54cd25b0e6bf119a56bc',
  gltf=>{
    const avatar=gltf.scene;
    avatar.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
@@ -137,10 +137,10 @@ avatarLoader.load(
    avatarActiveAction=avatarIdleAction||avatarWalkAction||(gltf.animations[0]?avatarMixer.clipAction(gltf.animations[0]):null);
    if(avatarActiveAction) avatarActiveAction.play();
    avatarLoaded=true;
-   toast('Personagem 3D carregado!');
+   toast(gltf.animations.length?'Nova personagem 3D carregada!':'Nova personagem 3D carregada (modelo estático)');
  },
  undefined,
- err=>{console.error('Falha ao carregar personagem 3D:',err);toast('Falha no avatar: '+(err?.message||'arquivo indisponível'))}
+ err=>{console.error('Falha ao carregar personagem 3D:',err);toast('Falha ao baixar modelo 3D: '+(err?.message||'verifique a conexão'))}
 );
 
 const looks=[{name:'Paris Chic',color:0xe7d8c7,price:0},{name:'Romance Rosé',color:0xc97888,price:35},{name:'Noir Élégance',color:0x33313b,price:50},{name:'Bleu de Paris',color:0x71899c,price:45}];let look=0,money=120,xp=0;
