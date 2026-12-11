@@ -51,6 +51,18 @@ for(const z of [-13,-1,11]){
  const lamp=new THREE.Group();lamp.position.set(-9,0,z);scene.add(lamp);
  cyl(lamp,0,1.8,0,.055,.075,3.6,iron);cyl(lamp,0,3.65,0,.34,.25,.42,gold);sphere(lamp,0,3.95,0,.2,.27,.2,M(0xffe6b0));
 }
+// Paris avenue: asphalt, painted lanes, sidewalks, trees and neighborhood shops.
+const asphalt=M(0x343638),roadLine=M(0xe6dfcf),sidewalk=M(0xd2c5b6);
+box(scene,0,-.005,0,10.8,.08,78,asphalt);
+for(const x of [-5.25,5.25])box(scene,x,.045,0,.12,.025,78,M(0x77736d));
+for(let z=-36;z<39;z+=5.5)box(scene,0,.045,z,.13,.025,2.6,roadLine);
+for(const x of [-8.1,8.1])box(scene,x,.025,0,5.1,.16,78,sidewalk);
+for(const z of [-5,18])for(let i=-4;i<=4;i++)box(scene,i*.95,.052,z,.58,.025,2.4,roadLine);
+function makeTree(x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);scene.add(g);cyl(g,0,1.35,0,.19,.27,2.7,M(0x76513a));for(const a of [-1,1]){const b=cyl(g,a*.28,2.05,0,.09,.13,1.25,M(0x76513a));b.rotation.z=a*.38}for(const [x,y,z,r,c] of [[0,3,0,1.05,0x587451],[-.55,2.75,.08,.72,0x647e59],[.52,2.72,-.08,.75,0x718761],[0,3.55,.12,.72,0x587451],[.12,2.7,.52,.62,0x647e59]])sphere(g,x,y,z,r,r*1.02,r,M(c));box(g,0,.16,0,1.25,.32,1.25,M(0x9a725a))}
+for(const side of [-1,1])for(const z of [-29,-16,-3,10,23,34])makeTree(side*9.25,z,.9);
+function makeMiniShop(name,x,z,w,a){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=x<0?Math.PI/2:-Math.PI/2;scene.add(g);const wall=M(w),accent=M(a);box(g,0,1.8,0,4.8,3.6,.48,wall);box(g,0,3.68,0,5,.16,.62,trim);box(g,0,1.45,.27,2.55,2.35,.12,glass);box(g,-1.62,1.5,.29,.72,2.6,.18,accent);box(g,1.62,1.5,.29,.72,2.6,.18,accent);box(g,0,2.75,.42,4.5,.68,.82,accent);const cv=document.createElement('canvas');cv.width=512;cv.height=96;const cx=cv.getContext('2d');cx.fillStyle='#342a27';cx.fillRect(0,0,512,96);cx.fillStyle='#f2dfbd';cx.font='bold 35px Georgia';cx.textAlign='center';cx.fillText(name,256,62);box(g,0,3.45,.38,4.3,.5,.08,new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));box(g,0,.12,.4,5.2,.24,1.15,M(0xb8a28b))}
+makeMiniShop('BOULANGERIE',-11.4,-18,0xe7d8c7,0x9a6550);makeMiniShop('FLEURISTE',11.4,-12,0xd8d8c7,0x71866a);makeMiniShop('CAFÉ DE PARIS',-11.4,1,0xe1d0b8,0x6b5045);makeMiniShop('MODE & ACCESSOIRES',11.4,16,0xe5d8cc,0x8d6571);
+
 const awning=M(0x9b6264),awning2=M(0xe9d7c6);
 for(const x of [-2.6,2.6]){box(shop,x,2.75,2.42,1.65,.16,.85,awning);for(let i=-2;i<=2;i++)box(shop,x+i*.28,2.65,2.83,.13,.22,.08,i%2?awning2:awning)}
 // Character: more natural silhouette, layered outfit, articulated limbs and detailed face.
@@ -111,37 +123,13 @@ for(const x of [-1,1]){
 }
 const necklace=cyl(player,0,1.88,.012,.105,.105,.022,seam);
 
-// Real rigged female avatar. Keep the procedural figure only as a fallback.
+// Rigged CC0 OfficeLady with real Idle/Walk clips; articulated avatar remains as fallback.
 const proceduralParts=[...player.children];
 let avatarMixer=null,avatarLoaded=false,avatarWalkAction=null,avatarIdleAction=null,avatarActiveAction=null;
-toast('Carregando personagem 3D…');
 const avatarLoader=new GLTFLoader();
-avatarLoader.load(
- 'https://cdn.mint.gg/owned-artifacts/66e2c9b3078ec18a6d13e050da17e2ae2d26496ead6a54cd25b0e6bf119a56bc',
- gltf=>{
-   const avatar=gltf.scene;
-   avatar.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
-   const bounds=new THREE.Box3().setFromObject(avatar);
-   const height=bounds.max.y-bounds.min.y;
-   if(!Number.isFinite(height)||height<0.5) throw new Error('Modelo 3D inválido');
-   avatar.scale.setScalar(2.22/height);
-   const scaledBounds=new THREE.Box3().setFromObject(avatar);
-   avatar.position.y-=scaledBounds.min.y;
-   player.add(avatar);
-   proceduralParts.forEach(o=>o.visible=false);
-   avatarMixer=new THREE.AnimationMixer(avatar);
-   const walk=gltf.animations.find(a=>/walk/i.test(a.name)) || gltf.animations.find(a=>/jog/i.test(a.name));
-   const idle=gltf.animations.find(a=>/idle/i.test(a.name)) || gltf.animations.find(a=>/stand/i.test(a.name));
-   avatarWalkAction=walk?avatarMixer.clipAction(walk):null;
-   avatarIdleAction=idle?avatarMixer.clipAction(idle):null;
-   avatarActiveAction=avatarIdleAction||avatarWalkAction||(gltf.animations[0]?avatarMixer.clipAction(gltf.animations[0]):null);
-   if(avatarActiveAction) avatarActiveAction.play();
-   avatarLoaded=true;
-   toast(gltf.animations.length?'Nova personagem 3D carregada!':'Nova personagem 3D carregada (modelo estático)');
- },
- undefined,
- err=>{console.error('Falha ao carregar personagem 3D:',err);toast('Falha ao baixar modelo 3D: '+(err?.message||'verifique a conexão'))}
-);
+function useAnimatedAvatar(gltf){const avatar=gltf.scene;avatar.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});const bounds=new THREE.Box3().setFromObject(avatar),height=bounds.max.y-bounds.min.y;if(!Number.isFinite(height)||height<.5||!gltf.animations.length)throw new Error('Modelo sem rig/animações');const walk=gltf.animations.find(a=>/walk/i.test(a.name)),idle=gltf.animations.find(a=>/idle|stand/i.test(a.name));if(!walk||!idle)throw new Error('Clipes Walk/Idle ausentes');avatar.scale.setScalar(2.22/height);const scaled=new THREE.Box3().setFromObject(avatar);avatar.position.y-=scaled.min.y;player.add(avatar);proceduralParts.forEach(o=>o.visible=false);avatarMixer=new THREE.AnimationMixer(avatar);avatarWalkAction=avatarMixer.clipAction(walk);avatarIdleAction=avatarMixer.clipAction(idle);avatarActiveAction=avatarIdleAction;avatarActiveAction.play();avatarLoaded=true;toast('Personagem 3D animada carregada!')}
+toast('Preparando personagem animada…');
+avatarLoader.load('https://gobkit.com/freebies/human001/OfficeLady.glb',gltf=>{try{useAnimatedAvatar(gltf)}catch(e){console.warn(e);toast('Usando personagem articulada animada')}},undefined,err=>{console.warn('Modelo externo indisponível; usando personagem articulada:',err);toast('Personagem articulada pronta para caminhar')});
 
 const looks=[{name:'Paris Chic',color:0xe7d8c7,price:0},{name:'Romance Rosé',color:0xc97888,price:35},{name:'Noir Élégance',color:0x33313b,price:50},{name:'Bleu de Paris',color:0x71899c,price:45}];let look=0,money=120,xp=0;
 function applyOutfitColor(hex){topMat.color.setHex(hex);skirtMat.color.setHex(hex)}
@@ -154,6 +142,6 @@ function boutique(){sheet.innerHTML='<h1>Atelier Étoile</h1><p class="sub">Bem-
 document.querySelector('#wardrobe').onclick=wardrobe;document.querySelector('#interact').onclick=()=>{if(player.position.distanceTo(new THREE.Vector3(-5,0,-3))<5)boutique();else toast('Aproxime-se do Atelier Étoile')};document.querySelector('#menu').onclick=()=>{sheet.innerHTML='<h1>Maria Eduarda</h1><p class="sub">Sua carreira internacional começa aqui.</p><p><b>Destino:</b> Paris, França</p><p><b>Missão:</b> Visite o Atelier Étoile e monte seu primeiro look.</p><p><b>Experiência:</b> '+xp+' · <b>Saldo:</b> €'+money+'</p><div class="foot"><button id="close">CONTINUAR</button><span>Fashion World · v0.2</span></div>';modal.style.display='flex';sheet.querySelector('#close').onclick=close};
 let joy={x:0,y:0,active:false};const stick=document.querySelector('#stick'),nub=document.querySelector('#nub');function moveJoy(e){const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),m=39,k=len>m?m/len:1;joy.x=dx*k/m;joy.y=dy*k/m;nub.style.transform='translate('+dx*k+'px,'+dy*k+'px)'}stick.onpointerdown=e=>{joy.active=true;stick.setPointerCapture(e.pointerId);moveJoy(e)};stick.onpointermove=e=>{if(joy.active)moveJoy(e)};function endJoy(){joy.active=false;joy.x=joy.y=0;nub.style.transform='translate(0,0)'}stick.onpointerup=endJoy;stick.onpointercancel=endJoy;
 const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key==='e')document.querySelector('#interact').click()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-let last=performance.now(),phase=0;function animate(t){requestAnimationFrame(animate);const dt=Math.min((t-last)/1000,.04);last=t;if(avatarMixer)avatarMixer.update(dt);const ix=joy.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iz=joy.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),moving=Math.hypot(ix,iz)>.08;if(avatarLoaded){const next=moving?(avatarWalkAction||avatarIdleAction):(avatarIdleAction||avatarWalkAction);if(next&&next!==avatarActiveAction){next.reset().fadeIn(.18).play();if(avatarActiveAction)avatarActiveAction.fadeOut(.18);avatarActiveAction=next;}}if(moving){const v=new THREE.Vector3(ix,0,iz).normalize();player.position.x+=v.x*dt*3.1;player.position.z+=v.z*dt*3.1;player.rotation.y=Math.atan2(v.x,v.z);phase+=dt*8.2;const stride=Math.sin(phase);for(const j of legJoints){const swing=stride*j.side;j.hip.rotation.x=swing*.34;j.knee.rotation.x=Math.max(0,-swing)*.48;}for(const j of armJoints){j.shoulder.rotation.x=-stride*j.side*.22;j.elbow.rotation.x=-.12+Math.max(0,stride*j.side)*.12;}torso.position.y=1.48+Math.abs(stride)*.018}else{for(const j of legJoints){j.hip.rotation.x=0;j.knee.rotation.x=0}for(const j of armJoints){j.shoulder.rotation.x=0;j.elbow.rotation.x=0}torso.position.y=1.48}player.position.x=THREE.MathUtils.clamp(player.position.x,-20,20);player.position.z=THREE.MathUtils.clamp(player.position.z,-24,22);const target=new THREE.Vector3(player.position.x,1.65,player.position.z),desired=new THREE.Vector3(player.position.x,4.1,player.position.z+7.1);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target);const near=player.position.distanceTo(new THREE.Vector3(-5,0,-3))<5;document.querySelector('#hint').style.opacity=near?'1':'0';document.querySelector('#interact').textContent=near?'ENTRAR NA BOUTIQUE':'BOUTIQUE · APROXIME-SE';renderer.render(scene,camera)}requestAnimationFrame(animate);
+let last=performance.now(),phase=0;function animate(t){requestAnimationFrame(animate);const dt=Math.min((t-last)/1000,.04);last=t;if(avatarMixer)avatarMixer.update(dt);const ix=joy.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iz=joy.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),moving=Math.hypot(ix,iz)>.08;if(avatarLoaded){const next=moving?(avatarWalkAction||avatarIdleAction):(avatarIdleAction||avatarWalkAction);if(next&&next!==avatarActiveAction){next.reset().fadeIn(.18).play();if(avatarActiveAction)avatarActiveAction.fadeOut(.18);avatarActiveAction=next;}}if(moving){const v=new THREE.Vector3(ix,0,iz).normalize();player.position.x+=v.x*dt*3.1;player.position.z+=v.z*dt*3.1;player.rotation.y=Math.atan2(v.x,v.z);phase+=dt*8.2;const stride=Math.sin(phase);for(const j of legJoints){const swing=stride*j.side;j.hip.rotation.x=swing*.48;j.knee.rotation.x=Math.max(0,-swing)*.72;}for(const j of armJoints){j.shoulder.rotation.x=-stride*j.side*.3;j.elbow.rotation.x=-.16+Math.max(0,stride*j.side)*.18;}torso.position.y=1.48+Math.abs(stride)*.035;player.position.y=Math.abs(stride)*.035}else{for(const j of legJoints){j.hip.rotation.x=0;j.knee.rotation.x=0}for(const j of armJoints){j.shoulder.rotation.x=0;j.elbow.rotation.x=0}torso.position.y=1.48;player.position.y=0}player.position.x=THREE.MathUtils.clamp(player.position.x,-20,20);player.position.z=THREE.MathUtils.clamp(player.position.z,-24,22);const target=new THREE.Vector3(player.position.x,1.65,player.position.z),desired=new THREE.Vector3(player.position.x,4.1,player.position.z+7.1);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target);const near=player.position.distanceTo(new THREE.Vector3(-5,0,-3))<5;document.querySelector('#hint').style.opacity=near?'1':'0';document.querySelector('#interact').textContent=near?'ENTRAR NA BOUTIQUE':'BOUTIQUE · APROXIME-SE';renderer.render(scene,camera)}requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></body></html>
